@@ -904,6 +904,181 @@
       0% { box-shadow: 0 8px 24px rgba(254, 136, 106, 0.25); border-color: rgba(255, 255, 255, 0.25); }
       100% { box-shadow: 0 8px 36px rgba(254, 136, 106, 0.75); border-color: rgba(255, 255, 255, 0.6); }
     }
+
+    /* ===== 🎯 Spot Check 2-Step Zone Selector & Mission Card (Glassmorphism) ===== */
+    @keyframes spotFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .spot-glass-box {
+      background: rgba(22, 26, 35, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      animation: spotFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-height: 1.5;
+    }
+    .spot-step-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .spot-step-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .spot-zone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .spot-zone-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: rgba(30, 36, 51, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      font-family: var(--font);
+      cursor: pointer;
+      text-align: center;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-height: 1.45;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .spot-zone-btn:hover {
+      border-color: rgba(79, 158, 255, 0.55);
+      background: rgba(79, 158, 255, 0.14);
+      box-shadow: 0 6px 22px rgba(79, 158, 255, 0.22);
+    }
+    .spot-zone-btn:active { transform: scale(0.96); }
+    .spot-zone-btn.selected {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(79, 158, 255, 0.22), rgba(168, 85, 247, 0.22));
+      box-shadow: 0 0 18px rgba(79, 158, 255, 0.35);
+    }
+    .spot-zone-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+    .spot-zone-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .spot-zone-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .spot-villa-panel {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      animation: spotFadeUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spot-villa-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .spot-villa-btn {
+      padding: 12px 6px;
+      border-radius: 12px;
+      background: rgba(30, 36, 51, 0.78);
+      border: 1px solid rgba(168, 85, 247, 0.30);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: center;
+    }
+    .spot-villa-btn:hover {
+      background: linear-gradient(135deg, rgba(79, 158, 255, 0.25), rgba(168, 85, 247, 0.28));
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.32);
+    }
+    .spot-villa-btn:active { transform: scale(0.94); }
+
+    .spot-mission-card {
+      background: linear-gradient(135deg, rgba(79, 158, 255, 0.13), rgba(168, 85, 247, 0.13));
+      border: 1px solid rgba(79, 158, 255, 0.38);
+      border-radius: 16px;
+      padding: 15px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 28px rgba(79, 158, 255, 0.16);
+      animation: spotFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-height: 1.55;
+    }
+    .spot-mission-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .spot-zone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(79, 158, 255, 0.22);
+      border: 1px solid rgba(79, 158, 255, 0.42);
+      color: #dbeafe;
+    }
+    .spot-mission-time {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .spot-mission-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.55;
+    }
+    .spot-mission-meta {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #93c5fd;
+    }
+    .spot-completed-card {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      animation: spotFadeUp 0.28s ease-out;
+      word-break: keep-all;
+      line-height: 1.55;
+    }
   </style>
 </head>
 <body>
@@ -1103,7 +1278,7 @@
           </div>
         </div>
 
-        <div class="menu-card blue" onclick="showSection('spotSec')">
+        <div class="menu-card blue" onclick="openSpotCheckSection()">
           <div class="menu-icon blue">
             <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
           </div>
@@ -1219,17 +1394,64 @@
     </div>
 
     <div id="spotSec" class="section">
-      <div class="section-title" style="margin-top:8px">ส่งงานสุ่มเช็ค (Spot Check)</div>
-      <input type="file" id="spotImgInput" accept="image/*" capture="environment" style="display:none"
-             onchange="handleImage(event,'spotPreview','spotUpload')">
-      <div class="upload-area" id="spotUpload" onclick="document.getElementById('spotImgInput').click()">
-        <div class="upload-icon">📷</div>
-        <div class="upload-text">ถ่ายภาพจุดที่ได้รับมอบหมาย</div>
-        <div class="upload-sub">บังคับเปิดพิกัด GPS ปัจจุบัน</div>
-        <div class="upload-sub" style="color: var(--danger); margin-top: 6px; font-weight: 500;">⚠️ หากภารกิจไม่ถูกต้องหรือขาดส่ง 3 ครั้ง/เดือน ระบบจะ -OT 3 ชม.</div>
+      <div class="section-title" style="margin-top:8px">ส่งงานสุ่มเช็คประจำวัน (Spot Check)</div>
+
+      <!-- สถานะที่ 1: เลือกพื้นที่ปฏิบัติงาน (เฉพาะวันวิลล่าว่าง / ไม่มีลูกค้า) -->
+      <div id="spotZoneSelector" class="spot-glass-box" style="display:none;">
+        <div class="spot-step-title">📍 ตอนนี้ท่านกำลังปฏิบัติงานอยู่ที่ไหน?</div>
+        <div class="spot-step-sub" id="spotZoneSub">เลือกพื้นที่ที่อยู่ ณ ตอนนี้ ระบบจะดึงภารกิจใกล้ตัวให้ทันที เพื่อลดการเดินเคลื่อนย้ายครับ</div>
+
+        <div class="spot-zone-grid">
+          <button type="button" id="btnZoneOffice" class="spot-zone-btn" onclick="selectSpotZone('office')">
+            <span class="spot-zone-icon">🏢</span>
+            <span class="spot-zone-name">ออฟฟิศ</span>
+            <span class="spot-zone-desc">Front / สโตร์ / ส่วนกลาง</span>
+          </button>
+          <button type="button" id="btnZoneVilla" class="spot-zone-btn" onclick="selectSpotZone('villa')">
+            <span class="spot-zone-icon">🏡</span>
+            <span class="spot-zone-name">ภายในวิลล่า</span>
+            <span class="spot-zone-desc">เลือกหลังที่กำลังทำอยู่</span>
+          </button>
+        </div>
+
+        <!-- ขั้นตอนย่อย: เลือกหมายเลขวิลล่า (แสดงเมื่อกด ภายในวิลล่า) -->
+        <div id="spotVillaPicker" class="spot-villa-panel" style="display:none;">
+          <div class="spot-step-title" style="font-size:13.5px;">🏡 กรุณาเลือกหมายเลขวิลล่าที่กำลังปฏิบัติงาน</div>
+          <div id="spotVillaGrid" class="spot-villa-grid"></div>
+        </div>
       </div>
-      <img id="spotPreview" src="" style="display:none">
-      <button id="btnSpot" class="btn btn-primary" onclick="submitSpotCheck()" disabled>ส่งงาน 🎯</button>
+
+      <!-- สถานะที่ 2: แสดงภารกิจที่ได้รับ + ช่องถ่ายภาพส่งงาน -->
+      <div id="spotMissionStage" style="display:none;">
+        <div class="spot-mission-card">
+          <div class="spot-mission-head">
+            <span class="spot-zone-pill" id="spotZoneBadge">📍 พื้นที่</span>
+            <span class="spot-mission-time" id="spotAssignedTime"></span>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:4px;">🎯 ภารกิจที่ได้รับมอบหมาย:</div>
+          <div class="spot-mission-text" id="spotMissionText">ถ่ายภาพปฏิบัติงานที่ทำอยู่</div>
+          <div class="spot-mission-meta" id="spotMissionMeta"></div>
+        </div>
+
+        <input type="file" id="spotImgInput" accept="image/*" capture="environment" style="display:none"
+               onchange="handleImage(event,'spotPreview','spotUpload')">
+        <div class="upload-area" id="spotUpload" onclick="document.getElementById('spotImgInput').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">ถ่ายภาพจุดที่ได้รับมอบหมาย</div>
+          <div class="upload-sub">บังคับเปิดพิกัด GPS ปัจจุบัน</div>
+          <div class="upload-sub" style="color: var(--danger); margin-top: 6px; font-weight: 500;">⚠️ หากภารกิจไม่ถูกต้องหรือขาดส่ง 3 ครั้ง/เดือน ระบบจะ -OT 3 ชม.</div>
+        </div>
+        <img id="spotPreview" src="" style="display:none">
+        <button id="btnSpot" class="btn btn-primary" onclick="submitSpotCheck()" disabled>ส่งงาน 🎯</button>
+      </div>
+
+      <!-- สถานะที่ 3: ส่งงานสุ่มเช็คของวันนี้เสร็จแล้ว -->
+      <div id="spotCompletedBox" class="spot-completed-card" style="display:none;">
+        <div style="font-size:34px; margin-bottom:6px;">✅</div>
+        <div style="font-size:16px; font-weight:700; color:#6ee7b7; margin-bottom:6px;">ส่งงานสุ่มเช็คของวันนี้เรียบร้อยแล้ว</div>
+        <div id="spotCompletedDetail" style="font-size:13px; color:var(--text-muted);"></div>
+      </div>
+
       <button class="btn btn-ghost" style="margin-top:10px" onclick="goBack('spotSec')">← ย้อนกลับ</button>
     </div>
 
@@ -1692,6 +1914,11 @@
         document.getElementById('spotImgInput').value = "";
         resetUpload('spotUpload', 'spotPreview');
         document.getElementById('btnSpot').disabled = true;
+        document.getElementById('btnSpot').classList.remove('pulse-glow');
+        document.getElementById('spotVillaPicker').style.display = 'none';
+        document.getElementById('btnZoneOffice').classList.remove('selected');
+        document.getElementById('btnZoneVilla').classList.remove('selected');
+        window.currentSpotState = { task: "", zone: "", availableVillas: [] };
       }
       if (fromSection === 'reportSec') {
         imageB64.issue = "";
@@ -1841,6 +2068,7 @@
           } else if (previewId === 'spotPreview') {
             imageB64.spot = b64;
             document.getElementById('btnSpot').disabled = false;
+            document.getElementById('btnSpot').classList.add('pulse-glow');
           } else {
             imageB64.issue = b64;
           }
@@ -1911,6 +2139,157 @@
       }
     }
 
+    window.currentSpotState = { task: "", zone: "", availableVillas: ["V1","V2","V3","V5","V6","V7","V8"] };
+
+    function openSpotCheckSection() {
+      showLoading("กำลังตรวจสอบภารกิจสุ่มเช็ควันนี้...");
+      fetch(GAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          userId: profile.userId,
+          displayName: profile.displayName,
+          type: 'get_spot_check_status'
+        })
+      }).then(function(r) { return r.json(); }).then(function(res) {
+        hideLoading();
+        if (!res.success) {
+          showToast(res.message || "ไม่สามารถตรวจสอบสถานะสุ่มเช็คได้", "error");
+          return;
+        }
+        renderSpotCheckState(res);
+        showSection('spotSec');
+      }).catch(function() {
+        hideLoading();
+        // โหมดทดสอบออฟไลน์/Canvas
+        renderSpotCheckState({
+          mode: "select_zone",
+          hasGuests: false,
+          isTriggeredToday: false,
+          availableVillas: ["V1","V2","V3","V5","V6","V7","V8"]
+        });
+        showSection('spotSec');
+      });
+    }
+
+    function renderSpotCheckState(res) {
+      var elZone = document.getElementById('spotZoneSelector');
+      var elMission = document.getElementById('spotMissionStage');
+      var elDone = document.getElementById('spotCompletedBox');
+      var elVillaPicker = document.getElementById('spotVillaPicker');
+
+      elZone.style.display = 'none';
+      elMission.style.display = 'none';
+      elDone.style.display = 'none';
+      elVillaPicker.style.display = 'none';
+      document.getElementById('btnZoneOffice').classList.remove('selected');
+      document.getElementById('btnZoneVilla').classList.remove('selected');
+
+      var villas = (res.availableVillas && res.availableVillas.length > 0)
+        ? res.availableVillas
+        : ["V1","V2","V3","V5","V6","V7","V8"];
+      window.currentSpotState.availableVillas = villas;
+
+      if (res.mode === 'completed') {
+        elDone.style.display = 'block';
+        var detailHtml = '';
+        if (res.zone) detailHtml += '<div>📍 พื้นที่: <strong>' + res.zone + '</strong></div>';
+        if (res.task) detailHtml += '<div style="margin-top:4px;">📋 ภารกิจ: ' + res.task + '</div>';
+        if (res.submittedAt) detailHtml += '<div style="margin-top:4px;">⏰ ส่งเมื่อเวลา ' + res.submittedAt + ' น.</div>';
+        document.getElementById('spotCompletedDetail').innerHTML = detailHtml;
+        return;
+      }
+
+      if (res.mode === 'select_zone') {
+        elZone.style.display = 'block';
+        var subEl = document.getElementById('spotZoneSub');
+        if (res.isTriggeredToday) {
+          subEl.textContent = "🚨 ได้รับแจ้งเตือนสุ่มเช็คแล้ว" + (res.assignedAt ? (" (เวลา " + res.assignedAt + " น.)") : "") + " กรุณาเลือกพื้นที่ที่กำลังทำอยู่เพื่อรับภารกิจครับ";
+        } else {
+          subEl.textContent = "เลือกพื้นที่ที่กำลังปฏิบัติงาน ณ ตอนนี้ ระบบจะดึงคำถามในพื้นที่นั้นให้ทันที เพื่อลดการเดินเคลื่อนย้ายครับ";
+        }
+        renderSpotVillaButtons(villas);
+        return;
+      }
+
+      // mode === 'ready_to_submit'
+      window.currentSpotState.task = res.task || "ถ่ายภาพปฏิบัติงานที่ทำอยู่";
+      window.currentSpotState.zone = res.zone || (res.hasGuests ? "วันที่มีลูกค้า" : "");
+
+      elMission.style.display = 'block';
+      var zoneIcon = (window.currentSpotState.zone.indexOf('ออฟฟิศ') > -1) ? '🏢 '
+                   : (window.currentSpotState.zone.indexOf('วิลล่า') > -1) ? '🏡 ' : '🏨 ';
+      document.getElementById('spotZoneBadge').textContent = zoneIcon + (window.currentSpotState.zone || 'งานสุ่มเช็คประจำวัน');
+      document.getElementById('spotAssignedTime').textContent = res.assignedAt ? ('แจ้งเตือน ' + res.assignedAt + ' น.') : '';
+      document.getElementById('spotMissionText').textContent = window.currentSpotState.task;
+
+      var metaText = '';
+      if (res.poolCount) {
+        metaText = '✨ สุ่มภารกิจจากชุดคำถามในพื้นที่นี้ (' + res.poolCount + ' รายการ)';
+      } else if (res.hasGuests) {
+        metaText = '🏨 วันนี้มีลูกค้าเข้าพัก — ถ่ายภาพงานที่กำลังปฏิบัติอยู่ได้เลยครับ';
+      } else if (res.alreadyLocked) {
+        metaText = '🔒 ภารกิจวันนี้ถูกล็อกไว้แล้ว กรุณาถ่ายภาพส่งตามโจทย์นี้ครับ';
+      }
+      document.getElementById('spotMissionMeta').textContent = metaText;
+    }
+
+    function renderSpotVillaButtons(villas) {
+      var grid = document.getElementById('spotVillaGrid');
+      grid.innerHTML = '';
+      villas.forEach(function(vCode) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'spot-villa-btn';
+        btn.textContent = vCode;
+        btn.onclick = function() { claimSpotTask('villa', vCode); };
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectSpotZone(zoneType) {
+      if (zoneType === 'office') {
+        document.getElementById('btnZoneOffice').classList.add('selected');
+        document.getElementById('btnZoneVilla').classList.remove('selected');
+        document.getElementById('spotVillaPicker').style.display = 'none';
+        claimSpotTask('office', '');
+      } else {
+        document.getElementById('btnZoneVilla').classList.add('selected');
+        document.getElementById('btnZoneOffice').classList.remove('selected');
+        document.getElementById('spotVillaPicker').style.display = 'block';
+      }
+    }
+
+    function claimSpotTask(zoneType, villaCode) {
+      var loadingLabel = (zoneType === 'office')
+        ? "กำลังสุ่มภารกิจในพื้นที่ออฟฟิศ..."
+        : ("กำลังสุ่มภารกิจในวิลล่า " + villaCode + "...");
+      showLoading(loadingLabel);
+
+      fetch(GAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          userId: profile.userId,
+          displayName: profile.displayName,
+          type: 'claim_spot_check_task',
+          zoneType: zoneType,
+          villaCode: villaCode || ''
+        })
+      }).then(function(r) { return r.json(); }).then(function(res) {
+        hideLoading();
+        if (res.success) {
+          renderSpotCheckState(res);
+          showToast("รับภารกิจเรียบร้อย! กรุณาถ่ายภาพส่งงาน 📸", "success");
+        } else {
+          showToast(res.message || "ไม่สามารถดึงภารกิจได้ กรุณาลองใหม่", "error");
+        }
+      }).catch(function() {
+        hideLoading();
+        showToast("เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง ❌", "error");
+      });
+    }
+
     async function submitSpotCheck() {
       if (!loc)           { showToast("ไม่พบ GPS", "error"); return; }
       if (!imageB64.spot) { showToast("ถ่ายภาพก่อนส่ง", "error"); return; }
@@ -1927,6 +2306,8 @@
           accuracy:         loc.accuracy || null,
           imageB64:         imageB64.spot,
           photoTimestamp:   lastPhotoTimestamp.spot,
+          spotTask:         (window.currentSpotState && window.currentSpotState.task) || "",
+          spotZone:         (window.currentSpotState && window.currentSpotState.zone) || "",
           type:             'spot_check'
         });
       } catch (e) {
