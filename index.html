@@ -1079,9 +1079,185 @@
       word-break: keep-all;
       line-height: 1.55;
     }
+
+    /* ========== 🎂 GRAND BIRTHDAY CELEBRATION (LIFF) ========== */
+    #birthdayConfettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+    .header-avatar-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+    .header-avatar-wrap.is-bday-vip .header-avatar {
+      border: 2.5px solid #fbbf24;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.72), 0 0 32px rgba(244, 63, 94, 0.35);
+    }
+    .bday-crown-badge {
+      display: none;
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      font-size: 16px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.8));
+      animation: bdayCrownFloat 2.2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .header-avatar-wrap.is-bday-vip .bday-crown-badge {
+      display: block;
+    }
+    @keyframes bdayCrownFloat {
+      0%, 100% { transform: translateX(-50%) rotate(-8deg) translateY(0); }
+      50%      { transform: translateX(-50%) rotate(4deg) translateY(-3px); }
+    }
+    @keyframes bdayShimmer {
+      0%   { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(240%) skewX(-18deg); }
+    }
+    @keyframes bdayGlowPulse {
+      0%, 100% { box-shadow: 0 12px 32px rgba(251, 191, 36, 0.22), 0 0 18px rgba(244, 63, 94, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+      50%      { box-shadow: 0 14px 38px rgba(251, 191, 36, 0.38), 0 0 28px rgba(244, 63, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32); }
+    }
+    .bday-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 18px 16px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-height: 1.5;
+      animation: spotFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-bottom: 10px;
+    }
+    .bday-card:last-child { margin-bottom: 0; }
+    .bday-card.vip {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22) 0%, rgba(244, 63, 94, 0.17) 52%, rgba(168, 85, 247, 0.2) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      animation: spotFadeUp 0.35s ease-out, bdayGlowPulse 2.8s ease-in-out infinite;
+      text-align: center;
+    }
+    .bday-card.vip::after,
+    .bday-card.teammate::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      animation: bdayShimmer 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .bday-card.teammate {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16) 0%, rgba(244, 114, 182, 0.14) 60%, rgba(56, 189, 248, 0.12) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .bday-card.sneak-peek {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.18) 0%, rgba(251, 191, 36, 0.13) 100%);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      padding: 13px 15px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+    .bday-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+    .bday-pill-tag.gold {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.3), rgba(244, 63, 94, 0.25));
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fef08a;
+    }
+    .bday-pill-tag.secret {
+      background: rgba(168, 85, 247, 0.26);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #f3e8ff;
+    }
+    .bday-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+    .bday-card.vip .bday-title {
+      font-size: 19px;
+    }
+    .bday-title-grad {
+      background: linear-gradient(135deg, #fef08a, #fbbf24 45%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bday-desc {
+      font-size: 12.5px;
+      color: rgba(241, 245, 249, 0.88);
+      line-height: 1.55;
+    }
+    .bday-wish-meta {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11.5px;
+      color: #fde68a;
+    }
+    .bday-action-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s, box-shadow 0.2s;
+      background: linear-gradient(135deg, #f59e0b, #ec4899 65%, #a855f7);
+      box-shadow: 0 8px 22px rgba(236, 72, 153, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      word-break: keep-all;
+      line-height: 1.4;
+    }
+    .bday-action-btn:active { transform: scale(0.96); }
+    .bday-action-btn.wished {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+      box-shadow: none;
+      cursor: default;
+    }
+    .bday-action-btn:disabled { opacity: 0.85; }
   </style>
 </head>
 <body>
+  <canvas id="birthdayConfettiCanvas"></canvas>
 
   <div class="loading-overlay" id="loadingOverlay">
     <div class="spinner"></div>
@@ -1173,7 +1349,10 @@
 
 
   <div class="header">
-    <div class="header-avatar" id="headerAvatar">👤</div>
+    <div class="header-avatar-wrap" id="headerAvatarWrap">
+      <span class="bday-crown-badge" aria-hidden="true">👑</span>
+      <div class="header-avatar" id="headerAvatar">👤</div>
+    </div>
     <div class="header-text">
       <div class="header-title">ระบบจัดการเวลาทำงาน mdf</div>
       <div class="header-sub" id="headerSub">กำลังเชื่อมต่อ...</div>
@@ -1199,6 +1378,9 @@
   <div class="container">
 
     <div id="mainMenu" class="section active">
+      <!-- 🎂 Grand Birthday Celebration Banner (วันเกิดจริง + แจ้งเตือนลับก่อนวันเกิด 1 วัน) -->
+      <div id="birthdayBannerContainer" style="display:none; width:100%; margin-top: 12px; margin-bottom: 2px;"></div>
+
       <!-- Quick Timecard Card -->
       <div class="glass-card timecard-panel" style="align-items: center; text-align: center; padding: 22px 20px;">
         <div style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--text-muted);">
@@ -1890,7 +2072,214 @@
           todayApprovedLeave: res.todayApprovedLeave || null
         };
         updateUserCheckinUI();
+
+        // 🎂 แสดงแบนเนอร์วันเกิด + ยิงพลุฉลอง (วันเกิดจริง + แจ้งเตือนลับก่อนวันเกิด 1 วัน)
+        renderBirthdayCelebration(res.birthdayData || null);
       }).catch(function() { bar.style.display = 'none'; });
+    }
+
+    function escapeBdayHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    var _bdayConfettiRaf = null;
+    var _bdayConfettiPlayed = false;
+
+    function launchBirthdayConfetti(isBig) {
+      var canvas = document.getElementById('birthdayConfettiCanvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      if (_bdayConfettiRaf) {
+        cancelAnimationFrame(_bdayConfettiRaf);
+        _bdayConfettiRaf = null;
+      }
+
+      var w = canvas.width = window.innerWidth;
+      var h = canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+
+      var colors = ['#fbbf24', '#f472b6', '#38bdf8', '#a855f7', '#34d399', '#fde047', '#fb7185', '#ffffff'];
+      var count = isBig ? 120 : 75;
+      var particles = [];
+      for (var i = 0; i < count; i++) {
+        var fromLeft = (i % 2 === 0);
+        particles.push({
+          x: fromLeft ? (w * 0.15 + Math.random() * w * 0.35) : (w * 0.5 + Math.random() * w * 0.35),
+          y: -15 - Math.random() * 140,
+          vx: (Math.random() - 0.5) * 5.2,
+          vy: 2.2 + Math.random() * 3.8,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 4,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22,
+          wobble: Math.random() * Math.PI * 2
+        });
+      }
+
+      var startTime = Date.now();
+      var duration = isBig ? 4200 : 3200;
+
+      function frame() {
+        var elapsed = Date.now() - startTime;
+        var alpha = elapsed > duration - 900 ? Math.max(0, (duration - elapsed) / 900) : 1;
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalAlpha = alpha;
+
+        var alive = 0;
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.wobble += 0.09;
+          p.x += p.vx + Math.sin(p.wobble) * 0.9;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.rot += p.vRot;
+          if (p.y < h + 30) alive++;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+
+        if (elapsed < duration && alive > 0) {
+          _bdayConfettiRaf = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+          canvas.style.display = 'none';
+          _bdayConfettiRaf = null;
+        }
+      }
+      _bdayConfettiRaf = requestAnimationFrame(frame);
+    }
+
+    function renderBirthdayCelebration(bdayData) {
+      var container = document.getElementById('birthdayBannerContainer');
+      var avatarWrap = document.getElementById('headerAvatarWrap');
+      if (!container) return;
+
+      var todayList = (bdayData && Array.isArray(bdayData.todayBirthdays)) ? bdayData.todayBirthdays : [];
+      var tomorrowList = (bdayData && Array.isArray(bdayData.tomorrowBirthdays)) ? bdayData.tomorrowBirthdays : [];
+
+      if (avatarWrap) {
+        if (bdayData && bdayData.isMyBirthday) {
+          avatarWrap.classList.add('is-bday-vip');
+        } else {
+          avatarWrap.classList.remove('is-bday-vip');
+        }
+      }
+
+      if (todayList.length === 0 && tomorrowList.length === 0) {
+        container.style.display = 'none';
+        container.innerHTML = '';
+        return;
+      }
+
+      var html = '';
+
+      // 1. วันเกิดวันนี้ (เจ้าของวันเกิด = VIP Card | เพื่อนร่วมงาน = การ์ดชวนกดส่งคำอวยพร)
+      todayList.forEach(function(b) {
+        var nick = escapeBdayHtml(b.nickname || b.empName);
+        var dept = b.dept ? (' · ' + escapeBdayHtml(b.dept)) : '';
+        var wishersText = (b.wishers && b.wishers.length > 0) ? (' (' + b.wishers.map(escapeBdayHtml).join(', ') + ')') : '';
+        var safeId = escapeBdayHtml(b.empId);
+
+        if (b.isMe) {
+          html += '<div class="bday-card vip">';
+          html += '<div class="bday-pill-tag gold">👑 SPECIAL BIRTHDAY VIP · ' + escapeBdayHtml(b.birthdayText || 'วันนี้') + '</div>';
+          html += '<div class="bday-title">🎂 <span class="bday-title-grad">สุขสันต์วันเกิดครับ คุณ' + nick + '!</span> 🎉</div>';
+          html += '<div class="bday-desc">ขอบคุณที่ทุ่มเทและร่วมสร้างความสุขให้ modernfes มาโดยตลอด ขอให้ปีนี้เต็มไปด้วยรอยยิ้ม สุขภาพแข็งแรง เฮงๆ ปังๆ ตลอดปีนะครับ 💖✨</div>';
+          html += '<div class="bday-wish-meta" id="bdayWishMeta_' + safeId + '">'
+                + (b.wishCount > 0
+                    ? ('💖 เพื่อนร่วมงานส่งคำอวยพรแล้ว ' + b.wishCount + ' คน' + wishersText)
+                    : '✨ ขอให้วันนี้เป็นวันที่แสนพิเศษของคุณครับ!')
+                + '</div>';
+          html += '<button type="button" class="bday-action-btn pulse-glow" onclick="launchBirthdayConfetti(true)">🎊 กดจุดพลุฉลองวันเกิด!</button>';
+          html += '</div>';
+        } else {
+          html += '<div class="bday-card teammate">';
+          html += '<div class="bday-pill-tag gold">🎂 วันเกิดเพื่อนร่วมงานวันนี้! · ' + escapeBdayHtml(b.birthdayText || '') + '</div>';
+          html += '<div class="bday-title">สุขสันต์วันเกิด คุณ' + nick + dept + ' 🎉</div>';
+          html += '<div class="bday-desc">มาร่วมส่งหัวใจและคำอวยพรให้เจ้าตัวกันนะครับ กดปุ่มด้านล่างเพื่อให้ระบบส่งคำอวยพรเข้าไลน์คุณ' + nick + ' ทันที!</div>';
+          html += '<div class="bday-wish-meta" id="bdayWishMeta_' + safeId + '">'
+                + (b.wishCount > 0
+                    ? ('💖 ร่วมอวยพรแล้ว ' + b.wishCount + ' คน' + wishersText)
+                    : '🎁 เป็นคนแรกที่ส่งคำอวยพรให้คุณ' + nick + ' กันเลย!')
+                + '</div>';
+          if (b.iWished) {
+            html += '<button type="button" class="bday-action-btn wished" disabled>💖 คุณส่งคำอวยพรให้คุณ' + nick + ' แล้ว!</button>';
+          } else {
+            html += '<button type="button" class="bday-action-btn pulse-glow" id="btnBdayWish_' + safeId + '" onclick="sendBirthdayWish(\'' + safeId + '\', \'' + nick + '\', this)">🎉 กดส่งหัวใจ &amp; อวยพรให้คุณ' + nick + '</button>';
+          }
+          html += '</div>';
+        }
+      });
+
+      // 2. แจ้งเตือนลับก่อนวันเกิด 1 วัน (แสดงเฉพาะเพื่อนร่วมงาน ซ่อนจากเจ้าของวันเกิดแล้วจากฝั่งเซิร์ฟเวอร์)
+      tomorrowList.forEach(function(tb) {
+        var tNick = escapeBdayHtml(tb.nickname || tb.empName);
+        var tDate = escapeBdayHtml(tb.birthdayText || 'พรุ่งนี้');
+        html += '<div class="bday-card sneak-peek">';
+        html += '<div class="bday-pill-tag secret">🤫 แจ้งเตือนลับ · ก่อนวันเกิด 1 วัน</div>';
+        html += '<div class="bday-title" style="font-size:15px;">พรุ่งนี้วันเกิดคุณ' + tNick + ' (' + tDate + ') 🎁</div>';
+        html += '<div class="bday-desc">เตรียมคำอวยพรหรือเซอร์ไพรส์ให้เจ้าตัวไว้ได้เลยนะครับ (เจ้าตัวจะไม่เห็นข้อความนี้!)</div>';
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+      container.style.display = 'block';
+
+      // ยิงพลุอัตโนมัติครั้งแรกเมื่อเปิดหน้าจอในวันเกิดจริง
+      if (todayList.length > 0 && !_bdayConfettiPlayed) {
+        _bdayConfettiPlayed = true;
+        setTimeout(function() {
+          launchBirthdayConfetti(!!(bdayData && bdayData.isMyBirthday));
+        }, 280);
+      }
+    }
+
+    function sendBirthdayWish(targetEmpId, targetNick, btnEl) {
+      if (!targetEmpId || !btnEl || btnEl.disabled) return;
+      btnEl.disabled = true;
+      btnEl.classList.remove('pulse-glow');
+      btnEl.innerHTML = '⏳ กำลังส่งคำอวยพร...';
+      launchBirthdayConfetti(false);
+
+      fetch(GAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          type: 'send_birthday_wish',
+          userId: profile.userId,
+          displayName: profile.displayName,
+          targetEmpId: targetEmpId
+        })
+      }).then(function(r) { return r.json(); }).then(function(res) {
+        if (res && res.success) {
+          btnEl.classList.add('wished');
+          btnEl.innerHTML = '💖 ส่งคำอวยพรให้คุณ' + targetNick + ' แล้ว!';
+          var metaEl = document.getElementById('bdayWishMeta_' + targetEmpId);
+          if (metaEl && typeof res.wishCount === 'number') {
+            var wList = (res.wishers && res.wishers.length > 0) ? (' (' + res.wishers.map(escapeBdayHtml).join(', ') + ')') : '';
+            metaEl.textContent = '💖 ร่วมอวยพรแล้ว ' + res.wishCount + ' คน' + wList;
+          }
+          showToast(res.message || ('ส่งคำอวยพรให้คุณ' + targetNick + ' เรียบร้อยแล้ว! 🎉'), 'success');
+        } else {
+          btnEl.disabled = false;
+          btnEl.classList.add('pulse-glow');
+          btnEl.innerHTML = '🎉 กดส่งหัวใจ &amp; อวยพรให้คุณ' + targetNick;
+          showToast((res && res.message) || 'ไม่สามารถส่งคำอวยพรได้ กรุณาลองใหม่', 'error');
+        }
+      }).catch(function() {
+        btnEl.disabled = false;
+        btnEl.classList.add('pulse-glow');
+        btnEl.innerHTML = '🎉 กดส่งหัวใจ &amp; อวยพรให้คุณ' + targetNick;
+        showToast('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ กรุณาลองใหม่', 'error');
+      });
     }
 
     function showSection(id) {
