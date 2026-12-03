@@ -1553,13 +1553,17 @@
         // แสดงแถบเวลาเลิกงานตามสิทธิ์
         var expContainer = document.getElementById('expectedCheckoutContainer');
         var expText = document.getElementById('lblExpectedCheckoutText');
-        if (expContainer && expText && state.todayApprovedLeave) {
-          expContainer.style.display = 'flex';
-          var leaveInfo = state.todayApprovedLeave;
-          if (leaveInfo.expectedOutStr) {
-            expText.textContent = "เวลาเลิกงานตามสิทธิ์: " + leaveInfo.expectedOutStr + " น. (" + leaveInfo.title + ")";
+        if (expContainer && expText) {
+          if (state.todayApprovedLeave) {
+            expContainer.style.display = 'flex';
+            var leaveInfo = state.todayApprovedLeave;
+            if (leaveInfo.expectedOutStr) {
+              expText.textContent = "เวลาเลิกงานตามสิทธิ์: " + leaveInfo.expectedOutStr + " น. (" + leaveInfo.title + ")";
+            } else {
+              expText.textContent = "มีใบลาอนุมัติ: " + leaveInfo.title;
+            }
           } else {
-            expText.textContent = "มีใบลาอนุมัติ: " + leaveInfo.title;
+            expContainer.style.display = 'none';
           }
         }
         
@@ -1573,6 +1577,10 @@
         // กรณีพนักงานยังไม่ได้เข้างาน หรือลงเวลาออกงานเสร็จสิ้นแล้ว
         if (durationContainer) {
           durationContainer.style.display = 'none';
+        }
+        var expContReset = document.getElementById('expectedCheckoutContainer');
+        if (expContReset) {
+          expContReset.style.display = 'none';
         }
         btnOut.classList.remove('pulse-flash-out');
         
@@ -2384,7 +2392,8 @@
             todayCheckedIn: (payload.type === 'เข้างาน'),
             lastAction: payload.type,
             checkinTime: (payload.type === 'เข้างาน') ? new Date().toISOString() : (window.userCheckinState ? window.userCheckinState.checkinTime : null),
-            checkoutTime: (payload.type === 'ออกงาน') ? new Date().toISOString() : null
+            checkoutTime: (payload.type === 'ออกงาน') ? new Date().toISOString() : null,
+            todayApprovedLeave: window.userCheckinState ? window.userCheckinState.todayApprovedLeave : null
           };
           updateUserCheckinUI();
         }
